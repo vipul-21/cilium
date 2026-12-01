@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright Authors of Cilium
 
+// This file was not reviewed by a human before submission
+
 package option
 
 import (
@@ -23,6 +25,11 @@ import (
 	ipamOption "github.com/cilium/cilium/pkg/ipam/option"
 	"github.com/cilium/cilium/pkg/util"
 )
+
+func TestValidateToFQDNsMaxNamesPerIP(t *testing.T) {
+	c := &DaemonConfig{ToFQDNsMaxNamesPerIP: -1}
+	require.ErrorContains(t, c.Validate(viper.New()), ToFQDNsMaxNamesPerIP+" must be non-negative")
+}
 
 func TestValidateIPv6ClusterAllocCIDR(t *testing.T) {
 	valid1 := &DaemonConfig{

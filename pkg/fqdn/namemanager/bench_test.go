@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright Authors of Cilium
 
+// This file was not reviewed by a human before submission
+
 package namemanager
 
 import (
@@ -135,7 +137,7 @@ func (mgr *epMgrMock) GetEndpoints() []*endpoint.Endpoint {
 		out = append(out, &endpoint.Endpoint{
 			ID:         uint16(i),
 			DNSHistory: c,
-			DNSZombies: fqdn.NewDNSZombieMappings(mgr.logger, 1000, 1000),
+			DNSZombies: fqdn.NewDNSZombieMappings(mgr.logger, 1000, 1000, 0),
 		})
 	}
 	return out

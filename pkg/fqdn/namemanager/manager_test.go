@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright Authors of Cilium
 
+// This file was not reviewed by a human before submission
+
 package namemanager
 
 import (
@@ -242,7 +244,7 @@ func TestNameManagerGCConsistency(t *testing.T) {
 	ep := &endpoint.Endpoint{ID: uint16(1), IPv4: netip.MustParseAddr("10.96.0.1"), SecurityIdentity: &identity.Identity{
 		ID: identity.NumericIdentity(int(cmtypes.DefaultClusterInfo.MaximumAllocationIdentity())),
 	},
-		DNSZombies: fqdn.NewDNSZombieMappings(logger, 10000, 10000),
+		DNSZombies: fqdn.NewDNSZombieMappings(logger, 10000, 10000, 0),
 		DNSHistory: fqdn.NewDNSCache(1),
 	}
 	ep.UpdateLogger(nil)
